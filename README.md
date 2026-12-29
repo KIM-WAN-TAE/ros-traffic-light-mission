@@ -2,11 +2,15 @@
 
 # 듀얼 카메라 신호등 판단 | ROS 1
 
+## 코드 개요
+
 두 카메라에서 들어온 영상을 합쳐 신호등을 검출하고, 연속 관측을 누적해 직진과 좌회전을 구분합니다. 한 프레임에서 색상이 바뀌어도 바로 판단을 뒤집지 않도록 구성했습니다.
 
-<img src="docs/portfolio/intersection.png" alt="Stop, go and turn observations at an intersection" width="500">
+**주요 기여** · 정지·직진·좌회전 카운터를 ROS 콜백에서 분리해, 관측 순서가 바뀔 때 어떤 판단이 초기화되는지 독립적으로 검증했습니다.
 
-프로젝트 기록의 위 두 줄은 정지와 직진 판정, 아래는 교차로 접근 시점의 관측입니다. 아래의 카운터 예시는 판정 규칙만 확인하기 위해 별도로 구성한 입력입니다.
+[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -92,6 +96,36 @@ flowchart TB
 
 </details>
 
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/ros-traffic-light-mission.git
+cd ros-traffic-light-mission
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+3개 테스트가 통과하면 `OK`가 표시됩니다. 노란색 다음 빨간색은 정지 관측 2회로 누적됩니다.
+
+### 실제 구동 조건과 순서
+
+ROS 1에서 카메라 장치 번호를 `web_cam_publish.py`에 맞추고 `macaron_6` 메시지, cv_bridge, Ultralytics를 준비합니다. 터미널을 나눠 `python3 src/traffic/web_cam_publish.py`와 `python3 src/traffic/multi_cam_detection_adv_combined.py _weights:=/path/to/best.pt`를 실행하고 `rostopic echo /traffic_obj_combined`로 검출을 확인합니다. 판단 노드는 `python3 src/traffic/mission_traffic_fmtc.py`로 시작하고 `/sign`을 확인합니다.
+
+## 실험 화면
+
+<img src="docs/portfolio/intersection.png" alt="Stop, go and turn observations at an intersection" width="500">
+
+프로젝트 기록의 위 두 줄은 정지와 직진 판정, 아래는 교차로 접근 시점의 관측입니다. 아래의 카운터 예시는 판정 규칙만 확인하기 위해 별도로 구성한 입력입니다.
+
 ## 검출 순서에 따른 상태 변화
 
 괄호 안은 정지·직진·좌회전 순입니다. 노랑에서 직진 카운트가 초기화되고 빨강에서는 같은 정지 카운트가 증가합니다.
@@ -130,9 +164,3 @@ left (0, 0, 1)
 ## 통합 조건
 
 ROS 1, cv_bridge, PyTorch, Ultralytics, `macaron_6` 메시지, 학습한 가중치가 필요합니다. `~weights`로 모델을 지정하고 `~detections`로 검출 토픽을 설정합니다. 기본 연결은 `/traffic_obj_combined` → `/sign`입니다. 정지선 배열은 비어 있으며 `~position`과 `~mode`는 테스트 입력입니다. 실차 운행 전 별도 위치 입력과 안전 검증이 필요합니다.
-
-## 로컬 검증
-
-```bash
-python3 -m unittest discover -s tests -v
-```

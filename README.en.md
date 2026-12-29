@@ -2,11 +2,15 @@
 
 # Dual-camera traffic light decisions | ROS 1
 
+## Code overview
+
 The detector combines two camera feeds. Consecutive observations build evidence for stopping, going straight or turning left, reducing the influence of an isolated classification.
 
-<img src="docs/portfolio/intersection.png" alt="Stop, go and turn observations at an intersection" width="500">
+**Contribution** · I separated stop, straight and left-turn evidence from the ROS callback so a sequence of labels can test exactly when each counter resets.
 
-The project captures show stop and go overlays above two approach views. The counter trace below uses a separate input sequence to isolate the decision logic.
+[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -92,6 +96,36 @@ flowchart TB
 
 </details>
 
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/ros-traffic-light-mission.git
+cd ros-traffic-light-mission
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Expect `OK` after 3 tests. Yellow followed by red counts as two stop observations.
+
+### Run the full workflow
+
+Match the two camera indices in `web_cam_publish.py` to your devices. Prepare ROS 1, `macaron_6` messages, cv_bridge and Ultralytics. In separate terminals run `python3 src/traffic/web_cam_publish.py` and `python3 src/traffic/multi_cam_detection_adv_combined.py _weights:=/path/to/best.pt`. Inspect detections with `rostopic echo /traffic_obj_combined`. Run `python3 src/traffic/mission_traffic_fmtc.py` and inspect `/sign`.
+
+## Reference image
+
+<img src="docs/portfolio/intersection.png" alt="Stop, go and turn observations at an intersection" width="500">
+
+The project captures show stop and go overlays above two approach views. The counter trace below uses a separate input sequence to isolate the decision logic.
+
 ## Replay a short sequence
 
 The tuple represents stop, straight and left. Yellow resets the straight count. Red then increments the same stop counter.
@@ -130,9 +164,3 @@ The detector filters at confidence above 0.3 and lower box edge at or above the 
 ## Integration
 
 The full pipeline needs ROS 1, cv_bridge, PyTorch, Ultralytics, custom `macaron_6` messages and weights. Configure `~weights` and `~detections`. The default topic path is `/traffic_obj_combined` → `/sign`. Stop-line lists are empty. The position and mode parameters are test inputs. Live use requires localization and vehicle safety validation.
-
-## Local checks
-
-```bash
-python3 -m unittest discover -s tests -v
-```
