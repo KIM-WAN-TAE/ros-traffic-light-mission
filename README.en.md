@@ -10,23 +10,33 @@ The project captures show stop and go overlays above two approach views. The cou
 
 ## System architecture
 
-Camera acquisition, object detection and route decisions run in separate ROS 1 nodes. The mission counts objects in detector order, so a frame may trigger several updates.
+Each detected object updates the counters. The mission reads position and mode from parameters and returns `/sign` for the video overlay.
 
-[![Dual-camera intersection decisions](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ROS 1 intersection decision loop](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Camera 1"] --> C["web_cam_publish"]
-B["Camera 2"] --> C
-C -->|/webcam1/image_raw| D["Combined YOLO detector"]
-C -->|/webcam2/image_raw| D
-D -->|/traffic_obj_combined| E["Mission callback"]
-E --> F["Stop, straight and left counters"]
-F --> G["Mission state"]
-G -->|/sign| D
+flowchart TB
+    A(["Camera 1 · web_cam_publish"])
+    B(["Camera 2 · web_cam_publish"])
+    C["Combined YOLO · np.hstack · confidence &gt; 0.3 · y₂ ≤ 240 px"]
+    D["obj_callback · One update per object"]
+    E(["Test parameters · position · mode"])
+    F["update_counts · Red and yellow both count as stop"]
+    G["Stop-line lookup · No stop lines configured"]
+    H{"traffic_flag · Approach · decision · restart"}
+    I(["/sign · String · mission state"])
+    A -->|"/webcam1/image_raw"| C
+    B -->|"/webcam2/image_raw"| C
+    C -->|"/traffic_obj_combined"| D
+    D -->|"sign.ns"| F
+    E -->|"s · mode"| G
+    F -->|"stop · go · left"| H
+    G -->|"distance"| H
+    H -->|"publish"| I
+    I -.->|" /sign · video overlay"| C
 ```
 
 </details>
@@ -40,19 +50,30 @@ G -->|/sign| D
 | [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
 | [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
 
-### Counter trace for five detections
+### Counter updates and unknown labels
 
-[![How a new signal changes the counters](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+Counts are shown as (stop, straight, left). Yellow and red increment the same counter. Unknown labels leave all counts unchanged.
+
+[![Signal counter transitions](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart LR
-A["green · 0,1,0"] --> B["green · 0,2,0"]
-B --> C["yellow · 1,0,0"]
-C --> D["red · 2,0,0"]
-D --> E["left · 0,0,1"]
+flowchart TB
+    A(["Two green detections · green → green"])
+    B["update_counts · 0, 2, 0"]
+    C["Unknown label · 0, 2, 0"]
+    D["Yellow · 1, 0, 0"]
+    E["Keep prior state · 0, 2, 0"]
+    F["Red · 2, 0, 0"]
+    H(["Left arrow · 0, 0, 1"])
+    A -->|"signal_state.py"| B
+    A -->|"other"| C
+    B -->|"stop + 1"| D
+    C -->|"no change"| E
+    D -->|"stop + 1"| F
+    F -->|"left + 1"| H
 ```
 
 </details>
