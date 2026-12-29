@@ -4,6 +4,67 @@
 
 두 카메라에서 들어온 영상을 합쳐 신호등을 검출하고, 연속 관측을 누적해 직진과 좌회전을 구분합니다. 한 프레임에서 색상이 바뀌어도 바로 판단을 뒤집지 않도록 구성했습니다.
 
+<img src="docs/portfolio/intersection.png" alt="Stop, go and turn observations at an intersection" width="500">
+
+프로젝트 기록의 위 두 줄은 정지와 직진 판정, 아래는 교차로 접근 시점의 관측입니다. 아래의 카운터 예시는 판정 규칙만 확인하기 위해 별도로 구성한 입력입니다.
+
+## System architecture
+
+Camera acquisition, object detection and route decisions run in separate ROS 1 nodes. The mission counts objects in detector order, so a frame may trigger several updates.
+
+```mermaid
+flowchart TD
+A["Camera 1"] --> C["web_cam_publish"]
+B["Camera 2"] --> C
+C -->|/webcam1/image_raw| D["Combined YOLO detector"]
+C -->|/webcam2/image_raw| D
+D -->|/traffic_obj_combined| E["Mission callback"]
+E --> F["Stop, straight and left counters"]
+F --> G["Mission state"]
+G -->|/sign| D
+```
+
+### Component interfaces
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Publisher](src/traffic/web_cam_publish.py) | Two cameras | Publish two image streams. Verify both before debugging the detector. |
+| [Detector](src/traffic/multi_cam_detection_adv_combined.py) | Combined image and model weights | Publish traffic objects. The sign state returns on a separate topic. |
+| [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
+| [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
+
+### Counter trace for five detections
+
+```mermaid
+flowchart LR
+A["green · 0,1,0"] --> B["green · 0,2,0"]
+B --> C["yellow · 1,0,0"]
+C --> D["red · 2,0,0"]
+D --> E["left · 0,0,1"]
+```
+
+## 검출 순서에 따른 상태 변화
+
+괄호 안은 정지·직진·좌회전 순입니다. 노랑에서 직진 카운트가 초기화되고 빨강에서는 같은 정지 카운트가 증가합니다.
+
+```bash
+python3 - <<'PY'
+from src.traffic.signal_state import update_counts
+state = (0, 0, 0)
+for label in ("green", "green", "yellow", "red", "left"):
+    state = update_counts(state, label)
+    print(label, state)
+PY
+```
+
+```text
+green (0, 1, 0)
+green (0, 2, 0)
+yellow (1, 0, 0)
+red (2, 0, 0)
+left (0, 0, 1)
+```
+
 ## 입력과 출력
 
 [카메라 발행](src/traffic/web_cam_publish.py) → [결합 영상 YOLO 검출](src/traffic/multi_cam_detection_adv_combined.py) → [신호 누적](src/traffic/signal_state.py) → [미션 상태](src/traffic/mission_traffic_fmtc.py)
@@ -20,7 +81,6 @@
 ## 통합 조건
 
 ROS 1, cv_bridge, PyTorch, Ultralytics, `macaron_6` 메시지, 학습한 가중치가 필요합니다. `~weights`로 모델을 지정하고 `~detections`로 검출 토픽을 설정합니다. 기본 연결은 `/traffic_obj_combined` → `/sign`입니다. 정지선 배열은 비어 있으며 `~position`과 `~mode`는 테스트 입력입니다. 실차 운행 전 별도 위치 입력과 안전 검증이 필요합니다.
-
 
 ## 로컬 검증
 
