@@ -27,7 +27,7 @@ class ObjectDetection:
         self.obj_pub_combined = rospy.Publisher('traffic_obj_combined', Traffic, queue_size=1)
 
         # YOLOv8 모델 초기화
-        self.WEIGHT_PATH = "/home/wt/catkin_ws/src/Object_Detection/best.pt"
+        self.WEIGHT_PATH = rospy.get_param("~weights", "best.pt")
         self.model = YOLO(self.WEIGHT_PATH)
 
         # 모델을 GPU로 강제 전환 (필요한 경우 CPU로 변경 가능)
