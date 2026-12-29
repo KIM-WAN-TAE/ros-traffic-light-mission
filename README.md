@@ -1,14 +1,22 @@
-**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE)　 /　[CI](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/actions/workflows/checks.yml)
+**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/actions/workflows/checks.yml)
 
 # 듀얼 카메라 신호등 판단 | ROS 1
 
-## 코드 개요
+## 언제 사용하나요?
 
-두 카메라에서 들어온 영상을 합쳐 신호등을 검출하고, 연속 관측을 누적해 직진과 좌회전을 구분합니다. 한 프레임에서 색상이 바뀌어도 바로 판단을 뒤집지 않도록 구성했습니다.
+교차로에서 두 카메라가 본 신호등을 이용해 정지·직진·좌회전 상태를 판단합니다. 색상이 잠깐 잘못 검출됐을 때 바로 판단이 바뀌지 않도록 같은 종류의 관측이 이어지는지 확인합니다.
 
-**주요 기여** · 정지·직진·좌회전 카운터를 ROS 콜백에서 분리해, 관측 순서가 바뀔 때 어떤 판단이 초기화되는지 독립적으로 검증했습니다.
+> **예시** · 초록 두 번 뒤 노랑이 나오면 직진 횟수는 0이 되고 정지가 1회로 바뀝니다. 이어 빨강이 나오면 정지는 2회입니다. 같은 화면에 검출이 여러 개면 한 프레임에서도 여러 번 셀 수 있습니다.
 
-[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [영상 결합](src/traffic/multi_cam_detection_adv_combined.py#L72-L75) | 카메라 두 대의 영상을 좌우로 붙여 한 번에 검출합니다. |
+| [관측 누적](src/traffic/signal_state.py#L4-L12) | 노랑과 빨강은 정지로 묶고 다른 방향의 횟수를 초기화합니다. 알 수 없는 라벨은 기존 값을 유지합니다. |
+| [상태 발행](src/traffic/mission_traffic_fmtc.py#L93-L229) | 위치와 주행 모드에 맞는 기준을 적용해 정지 여부를 `/sign`으로 보냅니다. |
+
+**주요 기여** · 관측 누적 규칙을 ROS 콜백에서 분리했습니다. 아래 예제는 카메라 없이 판단 규칙만 재현합니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -53,7 +61,8 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
@@ -61,6 +70,10 @@ flowchart TB
 | [Detector](src/traffic/multi_cam_detection_adv_combined.py) | Combined image and model weights | Publish traffic objects. The sign state returns on a separate topic. |
 | [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
 | [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
+
+[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
+
+</details>
 
 ### Counter updates and unknown labels
 
@@ -118,7 +131,15 @@ python3 -m unittest discover -s tests -v
 
 ### 실제 구동 조건과 순서
 
-ROS 1에서 카메라 장치 번호를 `web_cam_publish.py`에 맞추고 `macaron_6` 메시지, cv_bridge, Ultralytics를 준비합니다. 터미널을 나눠 `python3 src/traffic/web_cam_publish.py`와 `python3 src/traffic/multi_cam_detection_adv_combined.py _weights:=/path/to/best.pt`를 실행하고 `rostopic echo /traffic_obj_combined`로 검출을 확인합니다. 판단 노드는 `python3 src/traffic/mission_traffic_fmtc.py`로 시작하고 `/sign`을 확인합니다.
+ROS 1과 `macaron_6` 메시지, cv_bridge, Ultralytics를 준비합니다. `web_cam_publish.py`의 장치 번호와 아래 가중치 경로를 실제 환경에 맞추세요. ROS 마스터를 시작한 뒤 각 명령을 별도 터미널에서 실행합니다.
+
+1. 영상 발행 · `python3 src/traffic/web_cam_publish.py`
+2. 신호등 검출 · `python3 src/traffic/multi_cam_detection_adv_combined.py _weights:=/path/to/best.pt`
+3. 검출 결과 확인 · `rostopic echo /traffic_obj_combined`
+4. 미션 시작 · `python3 src/traffic/mission_traffic_fmtc.py`
+5. 정지 여부 확인 · `rostopic echo /sign`
+
+`/sign`에는 정지 여부가 문자열로 발행됩니다. 직진·좌회전 관측 횟수는 노드 내부에서 판단에 사용합니다.
 
 ## 실험 화면
 

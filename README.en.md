@@ -1,14 +1,22 @@
-[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/README.en.md)　 /　[CI](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/actions/workflows/checks.yml)
+[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/ros-traffic-light-mission/actions/workflows/checks.yml)
 
 # Dual-camera traffic light decisions | ROS 1
 
-## Code overview
+## When to use it
 
-The detector combines two camera feeds. Consecutive observations build evidence for stopping, going straight or turning left, reducing the influence of an isolated classification.
+At an intersection, two cameras supply evidence for stopping, going straight or turning left. Counting consistent observations reduces the effect of a momentary color error.
 
-**Contribution** · I separated stop, straight and left-turn evidence from the ROS callback so a sequence of labels can test exactly when each counter resets.
+> **Example** · Two greens followed by yellow clear the straight count and start the stop count at one. Red raises it to two. Counts are per detection, so several can come from one frame.
 
-[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Combine views](src/traffic/multi_cam_detection_adv_combined.py#L72-L75) | Join the camera images side by side for one detector pass. |
+| [Count evidence](src/traffic/signal_state.py#L4-L12) | Yellow and red both count toward stop. Competing counts reset. An unknown label leaves all counts unchanged. |
+| [Publish](src/traffic/mission_traffic_fmtc.py#L93-L229) | Apply the rules for the current position and driving mode, then publish the stop flag on `/sign`. |
+
+**My contribution** · I separated the counter from the ROS callback so the decision rules can be replayed without cameras.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -53,7 +61,8 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
@@ -61,6 +70,10 @@ flowchart TB
 | [Detector](src/traffic/multi_cam_detection_adv_combined.py) | Combined image and model weights | Publish traffic objects. The sign state returns on a separate topic. |
 | [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
 | [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
+
+[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
+
+</details>
 
 ### Counter updates and unknown labels
 
@@ -118,7 +131,15 @@ Expect `OK` after 3 tests. Yellow followed by red counts as two stop observation
 
 ### Run the full workflow
 
-Match the two camera indices in `web_cam_publish.py` to your devices. Prepare ROS 1, `macaron_6` messages, cv_bridge and Ultralytics. In separate terminals run `python3 src/traffic/web_cam_publish.py` and `python3 src/traffic/multi_cam_detection_adv_combined.py _weights:=/path/to/best.pt`. Inspect detections with `rostopic echo /traffic_obj_combined`. Run `python3 src/traffic/mission_traffic_fmtc.py` and inspect `/sign`.
+Prepare ROS 1, the `macaron_6` messages, cv_bridge and Ultralytics. Set the device indices in `web_cam_publish.py` and replace the weights path below. Start the ROS master and run each command in a separate terminal.
+
+1. Publish frames · `python3 src/traffic/web_cam_publish.py`
+2. Detect signals · `python3 src/traffic/multi_cam_detection_adv_combined.py _weights:=/path/to/best.pt`
+3. Inspect detections · `rostopic echo /traffic_obj_combined`
+4. Start the mission · `python3 src/traffic/mission_traffic_fmtc.py`
+5. Read the stop flag · `rostopic echo /sign`
+
+The node publishes the stop flag as a string on `/sign`. The straight and left-turn counts stay inside the decision logic.
 
 ## Reference image
 
