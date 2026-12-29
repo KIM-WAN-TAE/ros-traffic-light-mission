@@ -12,6 +12,11 @@
 
 Camera acquisition, object detection and route decisions run in separate ROS 1 nodes. The mission counts objects in detector order, so a frame may trigger several updates.
 
+[![Dual-camera intersection decisions](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart TD
 A["Camera 1"] --> C["web_cam_publish"]
@@ -24,6 +29,8 @@ F --> G["Mission state"]
 G -->|/sign| D
 ```
 
+</details>
+
 ### Component interfaces
 
 | Component | Input | Output and design decision |
@@ -35,6 +42,11 @@ G -->|/sign| D
 
 ### Counter trace for five detections
 
+[![How a new signal changes the counters](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart LR
 A["green · 0,1,0"] --> B["green · 0,2,0"]
@@ -42,6 +54,8 @@ B --> C["yellow · 1,0,0"]
 C --> D["red · 2,0,0"]
 D --> E["left · 0,0,1"]
 ```
+
+</details>
 
 ## 검출 순서에 따른 상태 변화
 
