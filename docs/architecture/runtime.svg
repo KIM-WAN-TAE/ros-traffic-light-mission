@@ -1,64 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
-<title id="title">Signal counter transitions</title><desc id="desc">Counts are shown as (stop, straight, left). Yellow and red increment the same counter. Unknown labels leave all counts unchanged.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
+<title id="title">Signal counter transitions</title><desc id="desc">Read each triple as (stop, straight, left). After two greens, yellow starts a stop count of one and red raises it to two. An unknown label leaves the current counts unchanged.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M432 96 L432 104 Q432 116 420 116 L277 116 Q265 116 265 128 L265 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="96" r="3.7" fill="#365573"/>
-<path d="M528 96 L528 104 Q528 116 540 116 L683 116 Q695 116 695 128 L695 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="96" r="3.7" fill="#365573"/>
-<path d="M265 236 L265 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="236" r="3.7" fill="#365573"/>
-<path d="M695 236 L695 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="236" r="3.7" fill="#365573"/>
-<path d="M265 376 L265 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="376" r="3.7" fill="#365573"/>
-<path d="M265 516 L265 538 Q265 550 277 550 L468 550 Q480 550 480 562 L480 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="516" r="3.7" fill="#365573"/>
-<text x="265" y="143" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">signal_state.py</text>
-<text x="695" y="143" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">other</text>
-<text x="311" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop + 1</text>
-<text x="751" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">no change</text>
-<text x="311" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop + 1</text>
-<text x="372" y="540" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">left + 1</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="24" width="440" height="72" rx="36"/>
+<g id="key">
+<rect x="302" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="358.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="423" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="491.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<rect x="568" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="631.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M432 152 L432 160 Q432 172 420 172 L277 172 Q265 172 265 184 L265 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="152" r="3.7" fill="#425c75"/>
+<path d="M528 152 L528 160 Q528 172 540 172 L683 172 Q695 172 695 184 L695 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="152" r="3.7" fill="#425c75"/>
+<path d="M265 292 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="292" r="3.7" fill="#425c75"/>
+<path d="M695 292 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="292" r="3.7" fill="#425c75"/>
+<path d="M265 432 L265 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="432" r="3.7" fill="#425c75"/>
+<path d="M265 572 L265 594 Q265 606 277 606 L468 606 Q480 606 480 618 L480 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="572" r="3.7" fill="#425c75"/>
+<text x="265" y="199" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">update_counts</text>
+<text x="695" y="199" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">unrecognized label</text>
+<text x="311" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop + 1</text>
+<text x="751" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">no change</text>
+<text x="311" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop + 1</text>
+<text x="372" y="596" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">left + 1</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="260" y="80" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Two green detections</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">green → green</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="164" width="368" height="72" rx="9"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Two green detections</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">green → green</text>
+<g id="node-B" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="220" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="198" font-size="21" font-weight="700" fill="#132f4b">update_counts</text>
-<text x="265" y="222" font-size="17.5" font-weight="400" fill="#284762">0, 2, 0</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="164" width="368" height="72" rx="9"/>
+<text x="265" y="254" font-size="21" font-weight="700" fill="#123f77">update_counts</text>
+<text x="265" y="278" font-size="17.5" font-weight="400" fill="#123f77">0, 2, 0</text>
+<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="511" y="220" width="368" height="72" rx="9"/>
 </g>
-<text x="695" y="198" font-size="21" font-weight="700" fill="#132f4b">Unknown label</text>
-<text x="695" y="222" font-size="17.5" font-weight="400" fill="#284762">0, 2, 0</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="304" width="368" height="72" rx="9"/>
+<text x="695" y="254" font-size="21" font-weight="700" fill="#123f77">Unknown label</text>
+<text x="695" y="278" font-size="17.5" font-weight="400" fill="#123f77">No matching rule</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="360" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="338" font-size="21" font-weight="700" fill="#132f4b">Yellow</text>
-<text x="265" y="362" font-size="17.5" font-weight="400" fill="#284762">1, 0, 0</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="304" width="368" height="72" rx="9"/>
+<text x="265" y="394" font-size="21" font-weight="700" fill="#123f77">Yellow</text>
+<text x="265" y="418" font-size="17.5" font-weight="400" fill="#123f77">1, 0, 0</text>
+<g id="node-E" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="519" y="360" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="338" font-size="21" font-weight="700" fill="#132f4b">Keep prior state</text>
-<text x="695" y="362" font-size="17.5" font-weight="400" fill="#284762">0, 2, 0</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="444" width="368" height="72" rx="9"/>
+<text x="695" y="394" font-size="21" font-weight="700" fill="#085949">Keep the same counts</text>
+<text x="695" y="418" font-size="17.5" font-weight="400" fill="#085949">0, 2, 0</text>
+<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="500" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="478" font-size="21" font-weight="700" fill="#132f4b">Red</text>
-<text x="265" y="502" font-size="17.5" font-weight="400" fill="#284762">2, 0, 0</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="584" width="440" height="72" rx="36"/>
+<text x="265" y="534" font-size="21" font-weight="700" fill="#123f77">Red</text>
+<text x="265" y="558" font-size="17.5" font-weight="400" fill="#123f77">2, 0, 0</text>
+<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="260" y="640" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">Left arrow</text>
-<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">0, 0, 1</text>
+<text x="480" y="674" font-size="21" font-weight="700" fill="#085949">Left arrow</text>
+<text x="480" y="698" font-size="17.5" font-weight="400" fill="#085949">0, 0, 1</text>
 </g></svg>

@@ -10,7 +10,7 @@ The project captures show stop and go overlays above two approach views. The cou
 
 ## System architecture
 
-Each detected object updates the counters. The mission reads position and mode from parameters and returns `/sign` for the video overlay.
+**How do two camera feeds become one traffic signal?** The detector joins the images side by side and sends one list of objects. Each object updates the counters, so one frame can cast several votes. Follow the dashed `/sign` arrow back to the detector to see where the decision appears on screen.
 
 [![ROS 1 intersection decision loop](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -21,22 +21,30 @@ Each detected object updates the counters. The mission reads position and mode f
 flowchart TB
     A(["Camera 1 · web_cam_publish"])
     B(["Camera 2 · web_cam_publish"])
-    C["Combined YOLO · np.hstack · confidence &gt; 0.3 · y₂ ≤ 240 px"]
-    D["obj_callback · One update per object"]
+    C["YOLO on joined frames · np.hstack · confidence &gt; 0.3 · y₂ ≤ 240 px"]
+    D["obj_callback · Read each detection in order"]
     E(["Test parameters · position · mode"])
-    F["update_counts · Red and yellow both count as stop"]
-    G["Stop-line lookup · No stop lines configured"]
-    H{"traffic_flag · Approach · decision · restart"}
+    F["update_counts · Red and yellow both mean stop"]
+    G["Stop-line lookup · No stop lines in the example"]
+    H{"traffic_flag · Choose whether to wait or move"}
     I(["/sign · String · mission state"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,E source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,D,F,G operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class H decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class I result
     A -->|"/webcam1/image_raw"| C
     B -->|"/webcam2/image_raw"| C
     C -->|"/traffic_obj_combined"| D
-    D -->|"sign.ns"| F
-    E -->|"s · mode"| G
+    D -->|"signal label"| F
+    E -->|"position + mode"| G
     F -->|"stop · go · left"| H
     G -->|"distance"| H
     H -->|"publish"| I
-    I -.->|" /sign · video overlay"| C
+    I -.->|"/sign · video overlay"| C
 ```
 
 </details>
@@ -52,7 +60,7 @@ flowchart TB
 
 ### Counter updates and unknown labels
 
-Counts are shown as (stop, straight, left). Yellow and red increment the same counter. Unknown labels leave all counts unchanged.
+**What breaks a run of green lights?** Read each triple as (stop, straight, left). After two greens, yellow starts a stop count of one and red raises it to two. An unknown label leaves the current counts unchanged.
 
 [![Signal counter transitions](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -63,13 +71,19 @@ Counts are shown as (stop, straight, left). Yellow and red increment the same co
 flowchart TB
     A(["Two green detections · green → green"])
     B["update_counts · 0, 2, 0"]
-    C["Unknown label · 0, 2, 0"]
+    C["Unknown label · No matching rule"]
     D["Yellow · 1, 0, 0"]
-    E["Keep prior state · 0, 2, 0"]
+    E(["Keep the same counts · 0, 2, 0"])
     F["Red · 2, 0, 0"]
     H(["Left arrow · 0, 0, 1"])
-    A -->|"signal_state.py"| B
-    A -->|"other"| C
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class B,C,D,F operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class E,H result
+    A -->|"update_counts"| B
+    A -->|"unrecognized label"| C
     B -->|"stop + 1"| D
     C -->|"no change"| E
     D -->|"stop + 1"| F
