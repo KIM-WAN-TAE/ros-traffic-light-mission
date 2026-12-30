@@ -1,72 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
-<title id="title">Signal counter transitions</title><desc id="desc">Read each triple as (stop, straight, left). After two greens, yellow starts a stop count of one and red raises it to two. An unknown label leaves the current counts unchanged.</desc>
-<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
-<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<g id="key">
-<rect x="302" y="23" width="22" height="16" rx="8" fill="#728399"/>
-<text x="358.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
-<rect x="423" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
-<text x="491.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
-<rect x="568" y="23" width="22" height="16" rx="8" fill="#238270"/>
-<text x="631.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
-</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
-<path d="M432 152 L432 160 Q432 172 420 172 L277 172 Q265 172 265 184 L265 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="432" cy="152" r="3.7" fill="#425c75"/>
-<path d="M528 152 L528 160 Q528 172 540 172 L683 172 Q695 172 695 184 L695 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="528" cy="152" r="3.7" fill="#425c75"/>
-<path d="M265 292 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="292" r="3.7" fill="#425c75"/>
-<path d="M695 292 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="292" r="3.7" fill="#425c75"/>
-<path d="M265 432 L265 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="432" r="3.7" fill="#425c75"/>
-<path d="M265 572 L265 594 Q265 606 277 606 L468 606 Q480 606 480 618 L480 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="572" r="3.7" fill="#425c75"/>
-<text x="265" y="199" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">update_counts</text>
-<text x="695" y="199" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">unrecognized label</text>
-<text x="311" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop + 1</text>
-<text x="751" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">no change</text>
-<text x="311" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop + 1</text>
-<text x="372" y="596" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">left + 1</text>
-<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="260" y="80" width="440" height="72" rx="36"/>
-</g>
-<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Two green detections</text>
-<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">green → green</text>
-<g id="node-B" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="220" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="254" font-size="21" font-weight="700" fill="#123f77">update_counts</text>
-<text x="265" y="278" font-size="17.5" font-weight="400" fill="#123f77">0, 2, 0</text>
-<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="511" y="220" width="368" height="72" rx="9"/>
-</g>
-<text x="695" y="254" font-size="21" font-weight="700" fill="#123f77">Unknown label</text>
-<text x="695" y="278" font-size="17.5" font-weight="400" fill="#123f77">No matching rule</text>
-<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="360" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="394" font-size="21" font-weight="700" fill="#123f77">Yellow</text>
-<text x="265" y="418" font-size="17.5" font-weight="400" fill="#123f77">1, 0, 0</text>
-<g id="node-E" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="519" y="360" width="352" height="72" rx="36"/>
-</g>
-<text x="695" y="394" font-size="21" font-weight="700" fill="#085949">Keep the same counts</text>
-<text x="695" y="418" font-size="17.5" font-weight="400" fill="#085949">0, 2, 0</text>
-<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="500" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="534" font-size="21" font-weight="700" fill="#123f77">Red</text>
-<text x="265" y="558" font-size="17.5" font-weight="400" fill="#123f77">2, 0, 0</text>
-<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="260" y="640" width="440" height="72" rx="36"/>
-</g>
-<text x="480" y="674" font-size="21" font-weight="700" fill="#085949">Left arrow</text>
-<text x="480" y="698" font-size="17.5" font-weight="400" fill="#085949">0, 0, 1</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="575" viewBox="0 0 920 575" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">ROS 1 · Which count survives a signal change?</title><desc id="desc">Detection · Stop · Straight · Left · Green twice · 0 · 2 · 0 · Unknown · 0 · 2 · 0 · Yellow · 1 · 0 · 0 · Red · 2 · 0 · 0 · Left arrow · 0 · 0 · 1 · Unknown labels leave counts unchanged. Yellow and red both add to stop.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="575" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="89" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="70.5" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="73">ROS 1</text>
+<text x="134" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="753">Which count survives a signal change?</text>
+<rect x="30" y="83" width="860" height="63" rx="8" fill="#eff4fa" stroke="none" stroke-width="1.6"/>
+<text x="165" y="122" font-size="22" fill="#253e5b" text-anchor="middle" font-weight="700" data-max="245">Detection</text>
+<text x="380" y="122" font-size="22" fill="#253e5b" text-anchor="middle" font-weight="700" data-max="245">Stop</text>
+<text x="580" y="122" font-size="22" fill="#253e5b" text-anchor="middle" font-weight="700" data-max="245">Straight</text>
+<text x="780" y="122" font-size="22" fill="#253e5b" text-anchor="middle" font-weight="700" data-max="245">Left</text>
+<path d="M65 202V235" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="65" cy="185" r="14" fill="#078064"/>
+<text x="102" y="193" font-size="22" fill="#243e59" text-anchor="start" font-weight="700" data-max="182">Green twice</text>
+<text x="380" y="194" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<rect x="530" y="161" width="100" height="48" rx="9" fill="#e1f6ef" stroke="none" stroke-width="1.6"/>
+<text x="580" y="194" font-size="27" fill="#026d55" text-anchor="middle" font-weight="700" data-max="204">2</text>
+<text x="780" y="194" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<path d="M31 219H889" fill="none" stroke="#e4ecf3" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M65 271V304" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="65" cy="254" r="14" fill="#8392a3"/>
+<text x="102" y="262" font-size="22" fill="#243e59" text-anchor="start" font-weight="700" data-max="182">Unknown</text>
+<text x="380" y="263" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<rect x="530" y="230" width="100" height="48" rx="9" fill="#e1f6ef" stroke="none" stroke-width="1.6"/>
+<text x="580" y="263" font-size="27" fill="#026d55" text-anchor="middle" font-weight="700" data-max="204">2</text>
+<text x="780" y="263" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<path d="M31 288H889" fill="none" stroke="#e4ecf3" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M65 340V373" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="65" cy="323" r="14" fill="#eaa40b"/>
+<text x="102" y="331" font-size="22" fill="#243e59" text-anchor="start" font-weight="700" data-max="182">Yellow</text>
+<rect x="330" y="299" width="100" height="48" rx="9" fill="#e1f6ef" stroke="none" stroke-width="1.6"/>
+<text x="380" y="332" font-size="27" fill="#026d55" text-anchor="middle" font-weight="700" data-max="204">1</text>
+<text x="580" y="332" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<text x="780" y="332" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<path d="M31 357H889" fill="none" stroke="#e4ecf3" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M65 409V442" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="65" cy="392" r="14" fill="#d64545"/>
+<text x="102" y="400" font-size="22" fill="#243e59" text-anchor="start" font-weight="700" data-max="182">Red</text>
+<rect x="330" y="368" width="100" height="48" rx="9" fill="#e1f6ef" stroke="none" stroke-width="1.6"/>
+<text x="380" y="401" font-size="27" fill="#026d55" text-anchor="middle" font-weight="700" data-max="204">2</text>
+<text x="580" y="401" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<text x="780" y="401" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<path d="M31 426H889" fill="none" stroke="#e4ecf3" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="65" cy="461" r="14" fill="#078064"/>
+<path d="M74 461H56l6 -6m-6 6l6 6" stroke="white" stroke-width="3" fill="none"/>
+<text x="102" y="469" font-size="22" fill="#243e59" text-anchor="start" font-weight="700" data-max="182">Left arrow</text>
+<text x="380" y="470" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<text x="580" y="470" font-size="27" fill="#647991" text-anchor="middle" font-weight="700" data-max="204">0</text>
+<rect x="730" y="437" width="100" height="48" rx="9" fill="#e1f6ef" stroke="none" stroke-width="1.6"/>
+<text x="780" y="470" font-size="27" fill="#026d55" text-anchor="middle" font-weight="700" data-max="204">1</text>
+<text x="460" y="547" font-size="20" fill="#234360" text-anchor="middle" font-weight="700" data-max="842">Unknown labels leave counts unchanged. Yellow and red both add to stop.</text>
+</svg>

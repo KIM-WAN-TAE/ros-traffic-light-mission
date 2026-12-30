@@ -1,98 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
-<title id="title">ROS 1 intersection decision loop</title><desc id="desc">The detector joins the images side by side and sends one list of objects. Each object updates the counters, so one frame can cast several votes. Follow the dashed /sign arrow back to the detector to see where the decision appears on screen.</desc>
-<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
-<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<g id="key">
-<rect x="159" y="23" width="22" height="16" rx="8" fill="#728399"/>
-<text x="215.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
-<rect x="280" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
-<text x="348.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
-<path d="M424 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
-<text x="485.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check</text>
-<rect x="555" y="23" width="22" height="16" rx="8" fill="#238270"/>
-<text x="618.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
-<path d="M684 31 h27" stroke="#425c75" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M716 31 l-8 -5 v10 Z" fill="#425c75"/>
-<text x="764.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Feedback</text>
-</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
-<path d="M265 152 L265 188 Q265 200 277 200 L420 200 Q432 200 432 212 L432 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="152" r="3.7" fill="#425c75"/>
-<path d="M695 152 L695 188 Q695 200 683 200 L540 200 Q528 200 528 212 L528 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="152" r="3.7" fill="#425c75"/>
-<path d="M480 292 L480 314 Q480 326 468 326 L277 326 Q265 326 265 338 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="292" r="3.7" fill="#425c75"/>
-<path d="M265 432 L265 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="432" r="3.7" fill="#425c75"/>
-<path d="M695 432 L695 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="432" r="3.7" fill="#425c75"/>
-<path d="M265 572 L265 608 Q265 620 277 620 L420 620 Q432 620 432 632 L432 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="572" r="3.7" fill="#425c75"/>
-<path d="M695 572 L695 608 Q695 620 683 620 L540 620 Q528 620 528 632 L528 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="572" r="3.7" fill="#425c75"/>
-<path d="M480 712 L480 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="712" r="3.7" fill="#425c75"/>
-<path d="M700 816 L926 816 Q938 816 938 804 L938 268 Q938 256 926 256 L715 256" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M709 256 l11.0 -5.5 l0 11 Z" fill="#425c75"/>
-<circle cx="700" cy="816" r="3.7" fill="#425c75"/>
-<text x="265" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/webcam1/image_raw</text>
-<text x="695" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/webcam2/image_raw</text>
-<text x="372" y="316" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/traffic_obj_combined</text>
-<text x="325" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">signal label</text>
-<text x="775" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">position + mode</text>
-<text x="265" y="598" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">stop · go · left</text>
-<text x="695" y="598" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">distance</text>
-<text x="524" y="751" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">publish</text>
-<text x="927" y="536" font-size="17" font-weight="700" fill="#425c75" transform="rotate(-90 927 536)">/sign · video overlay</text>
-<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="89" y="80" width="352" height="72" rx="36"/>
-</g>
-<text x="265" y="114" font-size="21" font-weight="700" fill="#2b435e">Camera 1</text>
-<text x="265" y="138" font-size="17.5" font-weight="400" fill="#2b435e">web_cam_publish</text>
-<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="519" y="80" width="352" height="72" rx="36"/>
-</g>
-<text x="695" y="114" font-size="21" font-weight="700" fill="#2b435e">Camera 2</text>
-<text x="695" y="138" font-size="17.5" font-weight="400" fill="#2b435e">web_cam_publish</text>
-<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="252" y="220" width="456" height="72" rx="9"/>
-</g>
-<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">YOLO on joined frames</text>
-<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">np.hstack · confidence &gt; 0.3 · y₂ ≤ 240 px</text>
-<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="360" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="394" font-size="21" font-weight="700" fill="#123f77">obj_callback</text>
-<text x="265" y="418" font-size="17.5" font-weight="400" fill="#123f77">Read each detection in order</text>
-<g id="node-E" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="519" y="360" width="352" height="72" rx="36"/>
-</g>
-<text x="695" y="394" font-size="21" font-weight="700" fill="#2b435e">Test parameters</text>
-<text x="695" y="418" font-size="17.5" font-weight="400" fill="#2b435e">position · mode</text>
-<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="500" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="534" font-size="21" font-weight="700" fill="#123f77">update_counts</text>
-<text x="265" y="558" font-size="17.5" font-weight="400" fill="#123f77">Red and yellow both mean stop</text>
-<g id="node-G" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="511" y="500" width="368" height="72" rx="9"/>
-</g>
-<text x="695" y="534" font-size="21" font-weight="700" fill="#123f77">Stop-line lookup</text>
-<text x="695" y="558" font-size="17.5" font-weight="400" fill="#123f77">No stop lines in the example</text>
-<g id="node-H" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
-<path d="M275 640 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
-</g>
-<text x="480" y="674" font-size="21" font-weight="700" fill="#7a4505">traffic_flag</text>
-<text x="480" y="698" font-size="17.5" font-weight="400" fill="#7a4505">Choose whether to wait or move</text>
-<g id="node-I" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="260" y="780" width="440" height="72" rx="36"/>
-</g>
-<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">/sign</text>
-<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">String · mission state</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">ROS 1 · From two camera views to one signal decision</title><desc id="desc">Two webcams · Join the views and run YOLO · Driving context · Position and intended direction · Count in detection order · Both red and yellow count as stop · Find the stop line · Requires stop-line positions · Decide whether to stop · Combine the approach phase with the accumulated signal counts · Show the decision on the video · The detector overlays the state received on /sign</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="566" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="89" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="70.5" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="73">ROS 1</text>
+<text x="134" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="753">From two camera views to one signal decision</text>
+<rect x="30.0" y="84" width="414.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(47.0 112.16) scale(1.32)" d="M2 7H6L8 4H16L18 7H22V20H2Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="334.0">Two webcams</text>
+<text x="93.0" y="150" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Join the views and run YOLO</text>
+<rect x="476.0" y="84" width="414.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(493.0 112.16) scale(1.32)" d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="334.0">Driving context</text>
+<text x="539.0" y="150" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Position and intended direction</text>
+<rect x="30.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(47.0 234.16) scale(1.32)" d="M1 12H6L9 3L14 21L17 12H23" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">Count in detection order</text>
+<text x="93.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Both red and yellow count as stop</text>
+<rect x="476.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(493.0 234.16) scale(1.32)" d="M7 6A2.5 2.5 0 1 1 2 6A2.5 2.5 0 1 1 7 6H17A3 3 0 1 1 17 12H7A3 3 0 1 0 7 18H22M18 14L22 18L18 22" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">Find the stop line</text>
+<text x="539.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Requires stop-line positions</text>
+<path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="328" width="730.0" height="88" rx="12" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
+<path transform="translate(112.0 356.16) scale(1.32)" d="M12 2L22 12L12 22L2 12ZM8.5 12L11 14.5L15.5 9.5" fill="none" stroke="#995400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="365" font-size="24" fill="#754107" text-anchor="start" font-weight="700" data-max="650.0">Decide whether to stop</text>
+<text x="158.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Combine the approach phase with the accumulated signal counts</text>
+<path d="M237.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="450" width="730.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(112.0 478.16) scale(1.32)" d="M2 4H22V17H2ZM8 21H16M12 17V21" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="650.0">Show the decision on the video</text>
+<text x="158.0" y="516" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">The detector overlays the state received on /sign</text>
+<path d="M460.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+</svg>

@@ -28,15 +28,20 @@
 
 카메라 두 대에서 나온 검출 목록이 하나의 정지 여부로 바뀝니다. 영상 한 장에 신호등이 여러 개 보이면 관측 횟수도 여러 번 바뀔 수 있습니다.
 
+[![ROS 1 · 두 카메라의 신호를 하나의 판단으로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **영상 결합** · 각 웹캠의 ROS 이미지를 좌우로 붙이고 YOLO를 한 번 실행합니다. 신뢰도와 화면 내 위치 기준을 통과한 박스만 `/traffic_obj_combined`로 보냅니다.
 2. **관측 정리** · `update_counts()`가 검출을 순서대로 읽습니다. 빨강·노랑은 정지, 초록은 직진, 왼쪽 화살표는 좌회전 횟수를 올리고 나머지 횟수를 지웁니다. 모르는 라벨은 무시합니다.
 3. **정지선 판단** · 미션 노드는 위치와 직진·좌회전 모드를 읽고 정지선까지 거리와 누적 횟수로 판단 단계를 바꿉니다. 예제의 정지선 목록은 비어 있어 실제 교차로 판단에는 경로별 좌표가 필요합니다.
 4. **결과 표시** · 정지 여부를 문자열로 `/sign`에 발행합니다. 검출기가 이 값을 받아 화면에 표시합니다. 카메라가 없어도 카운터만 떼어 검출 순서에 따른 변화를 확인할 수 있습니다.
 
-[![듀얼 카메라 신호등 판단 | ROS 1 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -74,10 +79,10 @@ flowchart TB
 
 괄호는 정지·직진·좌회전 순입니다. 초록 두 번이면 (0, 2, 0)이고, 알 수 없는 라벨이 끼어도 그대로입니다. 노랑은 (1, 0, 0)으로 바꾸고 빨강은 (2, 0, 0)으로 올립니다.
 
-[![검출 순서에 따른 상태 변화](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ROS 1 · 신호가 바뀌면 어떤 횟수가 남을까?](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

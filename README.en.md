@@ -26,15 +26,20 @@ At an intersection, two cameras supply evidence for stopping, going straight or 
 
 Detections from two cameras become a single stop flag. One image can contain several signals, so the evidence count can change more than once per frame.
 
+[![ROS 1 · From two camera views to one signal decision](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Combine the views** · Join both ROS image streams side by side and run YOLO once. Send boxes that pass confidence and image-position filters to `/traffic_obj_combined`.
 2. **Update the counts** · Process labels in order. Red and yellow increment stop, green increments straight and a left arrow increments left. A recognized label clears competing counts. Unknown labels leave all counts intact.
 3. **Check the intersection** · The mission combines position, turn mode, distance to the stop line and evidence counts. The example ships with empty stop-line lists, so route-specific coordinates are needed to exercise a real intersection.
 4. **Display the decision** · Publish the stop flag as a string on `/sign`. The detector displays it on the video. The counter can also be replayed independently without cameras.
 
-[![ROS 1 intersection decision loop](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -72,10 +77,10 @@ flowchart TB
 
 The tuple is ordered as stop, straight, left. Two greens give (0, 2, 0) and an unknown label preserves it. Yellow switches to (1, 0, 0), then red raises the stop count to (2, 0, 0).
 
-[![Signal counter transitions](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ROS 1 · Which count survives a signal change?](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
