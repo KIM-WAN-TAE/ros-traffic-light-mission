@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-카메라 두 대에서 나온 검출 목록이 하나의 정지 여부로 바뀝니다. 영상 한 장에 신호등이 여러 개 보이면 관측 횟수도 여러 번 바뀔 수 있습니다.
+한 화면에 신호등이 여러 개 있으면 **검출한 물체마다** 횟수가 바뀝니다. 미션 노드는 누적 횟수와 정지선까지의 거리로 정지 여부를 판단합니다. 예제의 정지선 목록은 비어 있어 실제 경로에 맞는 좌표가 필요합니다.
 
-[![ROS 1 · 두 카메라의 신호를 하나의 판단으로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ROS 1 · 두 카메라의 검출 결과와 정지선 판단](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
@@ -79,7 +79,7 @@ flowchart TB
 
 괄호는 정지·직진·좌회전 순입니다. 초록 두 번이면 (0, 2, 0)이고, 알 수 없는 라벨이 끼어도 그대로입니다. 노랑은 (1, 0, 0)으로 바꾸고 빨강은 (2, 0, 0)으로 올립니다.
 
-[![ROS 1 · 신호가 바뀌면 어떤 횟수가 남을까?](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
+[![ROS 1 · 검출 순서에 따른 신호별 누적 횟수](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
 <summary>세부 처리 흐름 보기 · Mermaid</summary>

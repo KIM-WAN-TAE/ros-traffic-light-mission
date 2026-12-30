@@ -24,9 +24,9 @@ At an intersection, two cameras supply evidence for stopping, going straight or 
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-Detections from two cameras become a single stop flag. One image can contain several signals, so the evidence count can change more than once per frame.
+Counts update **once per detection**, so a single frame can produce several updates. The mission combines those counts with distance to the stop line. The example ships with an empty stop-line list and needs coordinates for the actual route.
 
-[![ROS 1 · From two camera views to one signal decision](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ROS 1 · From two camera views to a stop-line decision](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
@@ -77,7 +77,7 @@ flowchart TB
 
 The tuple is ordered as stop, straight, left. Two greens give (0, 2, 0) and an unknown label preserves it. Yellow switches to (1, 0, 0), then red raises the stop count to (2, 0, 0).
 
-[![ROS 1 · Which count survives a signal change?](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ROS 1 · Signal counts in detection order](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
 <summary>View detailed flow · Mermaid</summary>
