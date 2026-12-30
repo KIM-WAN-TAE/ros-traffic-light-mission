@@ -22,7 +22,14 @@ At an intersection, two cameras supply evidence for stopping, going straight or 
 
 ## System architecture
 
-**How do two camera feeds become one traffic signal?** The detector joins the images side by side and sends one list of objects. Each object updates the counters, so one frame can cast several votes. Follow the dashed `/sign` arrow back to the detector to see where the decision appears on screen.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+Detections from two cameras become a single stop flag. One image can contain several signals, so the evidence count can change more than once per frame.
+
+1. **Combine the views** · Join both ROS image streams side by side and run YOLO once. Send boxes that pass confidence and image-position filters to `/traffic_obj_combined`.
+2. **Update the counts** · Process labels in order. Red and yellow increment stop, green increments straight and a left arrow increments left. A recognized label clears competing counts. Unknown labels leave all counts intact.
+3. **Check the intersection** · The mission combines position, turn mode, distance to the stop line and evidence counts. The example ships with empty stop-line lists, so route-specific coordinates are needed to exercise a real intersection.
+4. **Display the decision** · Publish the stop flag as a string on `/sign`. The detector displays it on the video. The counter can also be replayed independently without cameras.
 
 [![ROS 1 intersection decision loop](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -61,23 +68,9 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### Reading a sequence
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Publisher](src/traffic/web_cam_publish.py) | Two cameras | Publish two image streams. Verify both before debugging the detector. |
-| [Detector](src/traffic/multi_cam_detection_adv_combined.py) | Combined image and model weights | Publish traffic objects. The sign state returns on a separate topic. |
-| [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
-| [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
-
-[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
-
-</details>
-
-### Counter updates and unknown labels
-
-**What breaks a run of green lights?** Read each triple as (stop, straight, left). After two greens, yellow starts a stop count of one and red raises it to two. An unknown label leaves the current counts unchanged.
+The tuple is ordered as stop, straight, left. Two greens give (0, 2, 0) and an unknown label preserves it. Yellow switches to (1, 0, 0), then red raises the stop count to (2, 0, 0).
 
 [![Signal counter transitions](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -106,6 +99,20 @@ flowchart TB
     D -->|"stop + 1"| F
     F -->|"left + 1"| H
 ```
+
+</details>
+
+<details>
+<summary>Component interfaces and source files</summary>
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Publisher](src/traffic/web_cam_publish.py) | Two cameras | Publish two image streams. Verify both before debugging the detector. |
+| [Detector](src/traffic/multi_cam_detection_adv_combined.py) | Combined image and model weights | Publish traffic objects. The sign state returns on a separate topic. |
+| [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
+| [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
+
+[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
 
 </details>
 

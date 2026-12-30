@@ -18,16 +18,25 @@
 
 **주요 기여** · 관측 누적 규칙을 ROS 콜백에서 분리했습니다. 아래 예제는 카메라 없이 판단 규칙만 재현합니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**How do two camera feeds become one traffic signal?** The detector joins the images side by side and sends one list of objects. Each object updates the counters, so one frame can cast several votes. Follow the dashed `/sign` arrow back to the detector to see where the decision appears on screen.
+## 시스템 아키텍처
 
-[![ROS 1 intersection decision loop](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+카메라 두 대에서 나온 검출 목록이 하나의 정지 여부로 바뀝니다. 영상 한 장에 신호등이 여러 개 보이면 관측 횟수도 여러 번 바뀔 수 있습니다.
+
+1. **영상 결합** · 각 웹캠의 ROS 이미지를 좌우로 붙이고 YOLO를 한 번 실행합니다. 신뢰도와 화면 내 위치 기준을 통과한 박스만 `/traffic_obj_combined`로 보냅니다.
+2. **관측 정리** · `update_counts()`가 검출을 순서대로 읽습니다. 빨강·노랑은 정지, 초록은 직진, 왼쪽 화살표는 좌회전 횟수를 올리고 나머지 횟수를 지웁니다. 모르는 라벨은 무시합니다.
+3. **정지선 판단** · 미션 노드는 위치와 직진·좌회전 모드를 읽고 정지선까지 거리와 누적 횟수로 판단 단계를 바꿉니다. 예제의 정지선 목록은 비어 있어 실제 교차로 판단에는 경로별 좌표가 필요합니다.
+4. **결과 표시** · 정지 여부를 문자열로 `/sign`에 발행합니다. 검출기가 이 값을 받아 화면에 표시합니다. 카메라가 없어도 카운터만 떼어 검출 순서에 따른 변화를 확인할 수 있습니다.
+
+[![듀얼 카메라 신호등 판단 | ROS 1 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -61,28 +70,14 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### 검출 순서에 따른 상태 변화
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Publisher](src/traffic/web_cam_publish.py) | Two cameras | Publish two image streams. Verify both before debugging the detector. |
-| [Detector](src/traffic/multi_cam_detection_adv_combined.py) | Combined image and model weights | Publish traffic objects. The sign state returns on a separate topic. |
-| [Counter](src/traffic/signal_state.py) | Previous counts and one label | Increment the matching class, clear competing counts and preserve the tuple for unknown labels. |
-| [Mission](src/traffic/mission_traffic_fmtc.py) | Counters, position and mode | Apply phase-specific thresholds before publishing `/sign`. The example has no populated stop-line map. |
+괄호는 정지·직진·좌회전 순입니다. 초록 두 번이면 (0, 2, 0)이고, 알 수 없는 라벨이 끼어도 그대로입니다. 노랑은 (1, 0, 0)으로 바꾸고 빨강은 (2, 0, 0)으로 올립니다.
 
-[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
-
-</details>
-
-### Counter updates and unknown labels
-
-**What breaks a run of green lights?** Read each triple as (stop, straight, left). After two greens, yellow starts a stop count of one and red raises it to two. An unknown label leaves the current counts unchanged.
-
-[![Signal counter transitions](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![검출 순서에 따른 상태 변화](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -106,6 +101,20 @@ flowchart TB
     D -->|"stop + 1"| F
     F -->|"left + 1"| H
 ```
+
+</details>
+
+<details>
+<summary>관련 소스와 인터페이스</summary>
+
+| 구성 요소 | 입력 | 처리와 출력 |
+| --- | --- | --- |
+| [카메라 노드](src/traffic/web_cam_publish.py) | 웹캠 두 대 | 영상 두 개를 별도 토픽으로 발행합니다. |
+| [검출기](src/traffic/multi_cam_detection_adv_combined.py) | 결합 영상과 가중치 | 검출 목록을 보내고 별도로 들어오는 정지 여부를 표시합니다. |
+| [카운터](src/traffic/signal_state.py) | 이전 횟수와 라벨 하나 | 인식한 종류의 횟수만 올리고 나머지를 초기화합니다. |
+| [미션](src/traffic/mission_traffic_fmtc.py) | 누적값·위치·모드 | 단계별 기준을 적용해 정지 여부를 발행합니다. 예제의 정지선 목록은 비어 있습니다. |
+
+[`web_cam_publish.py`](src/traffic/web_cam_publish.py) · [`multi_cam_detection_adv_combined.py`](src/traffic/multi_cam_detection_adv_combined.py) · [`signal_state.py`](src/traffic/signal_state.py) · [`mission_traffic_fmtc.py`](src/traffic/mission_traffic_fmtc.py)
 
 </details>
 
